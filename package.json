@@ -1,0 +1,19 @@
+{
+  "name": "ostrov-mu",
+  "version": "1.0.0",
+  "description": "ostrov.mu — Authentic Mauritius, Carefully Arranged",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^4.16.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

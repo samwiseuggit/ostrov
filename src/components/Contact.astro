@@ -1,0 +1,480 @@
+---
+// Contact section with working form and footer
+---
+
+<section id="contact" class="contact">
+  <div class="contact-inner">
+    <div class="contact-main">
+      <span class="section-label reveal">Get in Touch</span>
+      <h2 class="reveal">Let's Connect</h2>
+      <p class="reveal">
+        For early enquiries, concierge requests or local partnerships, reach out to us.
+      </p>
+
+      <div class="form-success" id="contact-success">
+        Thank you! Your message has been sent. We'll get back to you soon.
+      </div>
+      <div class="form-error" id="contact-error">
+        Something went wrong. Please try again or email us directly.
+      </div>
+
+      <form class="contact-form reveal" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+        <input type="hidden" name="subject" value="New Contact Form Message - ostrov.mu" />
+        <input type="hidden" name="from_name" value="ostrov.mu Contact Form" />
+        <input type="checkbox" name="botcheck" style="display: none;" />
+
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Your Name" class="form-input" required />
+          <input type="email" name="email" placeholder="Your Email" class="form-input" required />
+        </div>
+        <textarea name="message" placeholder="Your Message" class="form-textarea" rows="4" required></textarea>
+        <button type="submit" class="btn-primary" id="contact-submit" style="width: 100%;">Send Message</button>
+      </form>
+
+      <div class="contact-alt reveal">
+        <span class="contact-divider">or</span>
+        <div class="contact-buttons">
+          <a href="mailto:info@ostrov.mu" class="btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            info@ostrov.mu
+          </a>
+          <a href="https://wa.me/23059096006" target="_blank" rel="noopener noreferrer" class="btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            +230 5909 6006
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#hero" class="footer-logo" aria-label="ostrov.mu home">
+          <img src="/images/ostrov-logo.svg" alt="ostrov.mu" width="200" height="80" />
+        </a>
+        <p class="footer-tagline">Authentic Mauritius,<br>Carefully Arranged</p>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Navigate</h4>
+        <a href="#about" class="footer-link">About</a>
+        <a href="#services" class="footer-link">Services</a>
+        <a href="#contact" class="footer-link">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Follow Along</h4>
+        <div class="social-links">
+          <div class="social-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+            <span>Instagram</span>
+            <span class="coming-soon-badge">Soon</span>
+          </div>
+          <div class="social-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+            <span>Facebook</span>
+            <span class="coming-soon-badge">Soon</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Location</h4>
+        <p class="footer-tagline">Mauritius<br>Indian Ocean</p>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <span>&copy; <span id="footer-year">2026</span> ostrov.mu</span>
+      <span>Proudly Mauritian</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    padding: 120px 20px 80px;
+    background: #002855;
+  }
+
+  .contact-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .contact-main {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .contact-main h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(26px, 3.5vw, 44px);
+    line-height: 1.15;
+    color: #E5D4B0;
+    margin: 12px 0 12px;
+  }
+
+  .contact-main > p {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    color: rgba(229, 212, 176, 0.55);
+    line-height: 1.6;
+    margin: 0 0 32px;
+  }
+
+  .contact-form {
+    max-width: 600px;
+    margin: 0 auto 32px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-input,
+  .form-textarea {
+    width: 100%;
+    padding: 14px 20px;
+    background: rgba(0, 40, 85, 0.6);
+    border: 1px solid rgba(229, 212, 176, 0.2);
+    border-radius: 12px;
+    color: #E5D4B0;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+    box-sizing: border-box;
+  }
+
+  .form-input::placeholder,
+  .form-textarea::placeholder {
+    color: rgba(229, 212, 176, 0.35);
+  }
+
+  .form-input:focus,
+  .form-textarea:focus {
+    border-color: #C8963F;
+    box-shadow: 0 0 0 3px rgba(200, 150, 63, 0.15);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 120px;
+    margin-bottom: 16px;
+  }
+
+  .contact-alt {
+    text-align: center;
+  }
+
+  .contact-divider {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    color: rgba(229, 212, 176, 0.3);
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .contact-divider::before,
+  .contact-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 60px;
+    height: 1px;
+    background: rgba(229, 212, 176, 0.15);
+  }
+
+  .contact-divider::before {
+    right: calc(50% + 20px);
+  }
+
+  .contact-divider::after {
+    left: calc(50% + 20px);
+  }
+
+  .contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .form-success {
+    display: none;
+    padding: 16px 24px;
+    background: rgba(200, 150, 63, 0.15);
+    border: 1px solid rgba(200, 150, 63, 0.3);
+    border-radius: 12px;
+    color: #E5D4B0;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+
+  .form-success.show {
+    display: block;
+  }
+
+  .form-error {
+    display: none;
+    padding: 12px 20px;
+    background: rgba(220, 53, 69, 0.15);
+    border: 1px solid rgba(220, 53, 69, 0.3);
+    border-radius: 8px;
+    color: #ff8a8a;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .form-error.show {
+    display: block;
+  }
+
+  /* Footer */
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr 1fr;
+    gap: 40px;
+    padding: 60px 0;
+    border-top: 1px solid rgba(229, 212, 176, 0.1);
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .footer-logo {
+    display: block;
+    margin-bottom: 12px;
+    max-width: 200px;
+  }
+
+  .footer-logo img {
+    display: block;
+    height: 80px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .footer-tagline {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(229, 212, 176, 0.5);
+    margin: 0;
+  }
+
+  .footer-heading {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #C8963F;
+    margin: 0 0 20px;
+  }
+
+  .footer-link {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(229, 212, 176, 0.55);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 200ms ease;
+  }
+
+  .footer-link:hover {
+    color: #E5D4B0;
+  }
+
+  .social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .social-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(229, 212, 176, 0.5);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+  }
+
+  .coming-soon-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(200, 150, 63, 0.15);
+    border: 1px solid rgba(200, 150, 63, 0.25);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #C8963F;
+    margin-left: 4px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    border-top: 1px solid rgba(229, 212, 176, 0.08);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: rgba(229, 212, 176, 0.35);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .contact {
+      padding: 80px 16px 60px;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 32px;
+    }
+
+    .footer-logo {
+      margin: 0 auto 12px;
+    }
+
+    .footer-logo img {
+      height: 64px;
+      margin: 0 auto;
+    }
+
+    .social-links {
+      align-items: center;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    var items = document.querySelectorAll('.contact-main .reveal');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    items.forEach(function(item) {
+      observer.observe(item);
+    });
+
+    var form = document.getElementById('contact-form');
+    var submitBtn = document.getElementById('contact-submit');
+    var successMsg = document.getElementById('contact-success');
+    var errorMsg = document.getElementById('contact-error');
+
+    form.addEventListener('submit', function(e) {
+      var accessKey = form.querySelector('input[name="access_key"]').value;
+      if (accessKey === 'YOUR_ACCESS_KEY_HERE') {
+        e.preventDefault();
+        var name = form.querySelector('input[name="name"]').value;
+        var email = form.querySelector('input[name="email"]').value;
+        var message = form.querySelector('textarea[name="message"]').value;
+        window.location.href = 'mailto:info@ostrov.mu?subject=Contact from ' + encodeURIComponent(name) + '&body=' + encodeURIComponent('From: ' + email + '\n\n' + message);
+        return;
+      }
+
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      errorMsg.classList.remove('show');
+
+      var formData = new FormData(form);
+      fetch(form.action, {
+        method: 'POST',
+        body: formData
+      })
+      .then(function(response) {
+        if (response.ok) {
+          form.style.display = 'none';
+          successMsg.classList.add('show');
+        } else {
+          throw new Error('Form submission failed');
+        }
+      })
+      .catch(function() {
+        errorMsg.classList.add('show');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      });
+    });
+
+    var yearEl = document.getElementById('footer-year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+  })();
+</script>

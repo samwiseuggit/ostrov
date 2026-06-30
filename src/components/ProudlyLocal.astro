@@ -1,0 +1,178 @@
+---
+// Proudly Local / Mission section
+---
+
+<section id="local" class="proudly">
+  <div class="proudly-inner">
+    <div class="proudly-left">
+      <span class="section-label reveal">Our Mission</span>
+      <h2 class="reveal">Proudly Local</h2>
+      <p class="reveal">
+        ostrov.mu is proudly owned, developed and managed in Mauritius. Our mission is to promote authentic Mauritian experiences and support locally owned tourism businesses.
+      </p>
+      <p class="reveal">
+        We believe tourism should benefit the people who live here. By choosing ostrov.mu, visitors discover Mauritius through local people, local knowledge and genuine island hospitality.
+      </p>
+    </div>
+    <div class="proudly-right">
+      <div class="stat-card glass-card reveal">
+        <span class="stat-value">Local</span>
+        <span class="stat-label">Owned &amp; Managed</span>
+      </div>
+      <div class="stat-card glass-card reveal">
+        <span class="stat-value">Island</span>
+        <span class="stat-label">Wide Network</span>
+      </div>
+      <div class="stat-card glass-card reveal">
+        <span class="stat-value">Trusted</span>
+        <span class="stat-label">Local Partners</span>
+      </div>
+      <div class="stat-card glass-card reveal">
+        <span class="stat-value">Personal</span>
+        <span class="stat-label">Concierge Service</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proudly {
+    position: relative;
+    padding: 120px 20px;
+    background: linear-gradient(180deg, #002855 0%, #001f3f 100%);
+  }
+
+  .proudly-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .proudly-left {
+    max-width: 520px;
+  }
+
+  .proudly-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(26px, 3.5vw, 44px);
+    line-height: 1.15;
+    color: #E5D4B0;
+    margin: 12px 0 20px;
+  }
+
+  .proudly-left p {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(229, 212, 176, 0.65);
+    margin: 0 0 12px;
+  }
+
+  .proudly-left p:last-child {
+    margin-bottom: 0;
+  }
+
+  .proudly-right {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .stat-card {
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .stat-value {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(20px, 2.5vw, 28px);
+    line-height: 1.2;
+    color: #C8963F;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.4;
+    color: rgba(229, 212, 176, 0.55);
+    letter-spacing: 0.02em;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .proudly-inner {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+
+    .proudly-left {
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .proudly-right {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .proudly {
+      padding: 80px 16px;
+    }
+
+    .proudly-right {
+      gap: 16px;
+    }
+
+    .stat-card {
+      padding: 24px 16px;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    var items = document.querySelectorAll('.proudly .reveal');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    items.forEach(function(item) {
+      observer.observe(item);
+    });
+  })();
+</script>

@@ -1,0 +1,224 @@
+---
+// Navigation - 2x logo size (104px height)
+---
+
+<nav class="nav-container" id="main-nav">
+  <a href="#hero" class="nav-logo" aria-label="ostrov.mu home">
+    <img src="/images/ostrov-logo.svg" alt="ostrov.mu" width="262" height="104" />
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about" class="nav-link">About</a></li>
+    <li><a href="#services" class="nav-link">Services</a></li>
+    <li><a href="#contact" class="nav-link">Contact</a></li>
+  </ul>
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+  </button>
+  <div class="nav-mobile-overlay" id="nav-mobile-overlay">
+    <div class="nav-mobile-menu">
+      <a href="#about" class="nav-mobile-link">About</a>
+      <a href="#services" class="nav-mobile-link">Services</a>
+      <a href="#contact" class="nav-mobile-link">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .nav-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    transition: background 300ms ease, backdrop-filter 300ms ease, box-shadow 300ms ease;
+    background: transparent;
+  }
+
+  .nav-container.scrolled {
+    background: rgba(0, 40, 85, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .nav-logo {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .nav-logo img {
+    display: block;
+    height: 104px;
+    width: auto;
+    max-width: 262px;
+    object-fit: contain;
+    transition: transform 150ms ease;
+  }
+
+  .nav-logo:hover img {
+    transform: scale(1.02);
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    color: #E5D4B0;
+    text-decoration: none;
+    transition: color 200ms ease;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-link:hover {
+    color: #C8963F;
+  }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 102;
+  }
+
+  .hamburger-line {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #E5D4B0;
+    border-radius: 2px;
+    transition: transform 250ms ease, opacity 250ms ease;
+  }
+
+  .nav-hamburger.active .hamburger-line:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .nav-hamburger.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-hamburger.active .hamburger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  .nav-mobile-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgba(0, 40, 85, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 300ms ease, visibility 300ms ease;
+  }
+
+  .nav-mobile-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-mobile-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 40px;
+  }
+
+  .nav-mobile-link {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 32px;
+    color: #E5D4B0;
+    text-decoration: none;
+    transition: color 200ms ease;
+  }
+
+  .nav-mobile-link:hover {
+    color: #C8963F;
+  }
+
+  @media (max-width: 768px) {
+    .nav-container {
+      padding: 12px 20px;
+    }
+
+    .nav-logo img {
+      height: 72px;
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    .nav-hamburger {
+      display: flex;
+    }
+
+    .nav-mobile-overlay {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .nav-logo img {
+      height: 56px;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    var nav = document.getElementById('main-nav');
+    var hamburger = document.getElementById('nav-hamburger');
+    var overlay = document.getElementById('nav-mobile-overlay');
+    var mobileLinks = overlay.querySelectorAll('.nav-mobile-link');
+
+    function onScroll() {
+      if (window.scrollY > 100) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    hamburger.addEventListener('click', function() {
+      var isActive = hamburger.classList.toggle('active');
+      overlay.classList.toggle('active');
+      hamburger.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+      document.body.style.overflow = isActive ? 'hidden' : '';
+    });
+
+    mobileLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        hamburger.classList.remove('active');
+        overlay.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+  })();
+</script>

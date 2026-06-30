@@ -1,0 +1,201 @@
+/* ─────────────────────────────────────────
+   ostrov.mu Design System
+   Astro + Coolify Ready
+   ───────────────────────────────────────── */
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Base */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #002855;
+  color: #E5D4B0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+/* Selection */
+::selection {
+  background-color: #C8963F;
+  color: #002855;
+}
+
+/* ── Liquid Glass Card ── */
+.glass-card {
+  background: rgba(0, 40, 85, 0.45);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(229, 212, 176, 0.15);
+  border-radius: 16px;
+  transition: border-color 250ms cubic-bezier(0.0, 0, 0.2, 1),
+              background 250ms cubic-bezier(0.0, 0, 0.2, 1),
+              transform 250ms cubic-bezier(0.0, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(229, 212, 176, 0.3);
+  background: rgba(0, 40, 85, 0.75);
+  transform: translateY(-2px);
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 36px;
+  background: #C8963F;
+  color: #002855;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  border-radius: 100px;
+  border: 2px solid #C8963F;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  min-height: 44px;
+}
+
+.btn-primary:hover {
+  background: #d4a84f;
+  border-color: #d4a84f;
+  transform: scale(1.03);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid #00A8E8;
+  outline-offset: 3px;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 36px;
+  background: transparent;
+  color: #E5D4B0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  border-radius: 100px;
+  border: 1.5px solid rgba(229, 212, 176, 0.25);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  min-height: 44px;
+}
+
+.btn-outline:hover {
+  border-color: #E5D4B0;
+  background: rgba(229, 212, 176, 0.08);
+  transform: scale(1.03);
+}
+
+.btn-outline:active {
+  transform: scale(0.98);
+}
+
+.btn-outline:focus-visible {
+  outline: 3px solid #00A8E8;
+  outline-offset: 3px;
+}
+
+/* ── Section Label ── */
+.section-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #C8963F;
+}
+
+/* ── Scroll Indicator ── */
+@keyframes scrollPulse {
+  0% { transform: translateY(-8px); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(8px); opacity: 0; }
+}
+
+.scroll-pulse-dot {
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-pulse-dot {
+    animation: none;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Modern Animation Keyframes ── */
+
+/* Subtle floating drift */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Shimmer sweep for gold accents */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Fade up entrance */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scale in with spring */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Subtle border glow pulse on glass cards */
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(229, 212, 176, 0.15); }
+  50% { border-color: rgba(200, 150, 63, 0.35); }
+}
+
+/* Hero entrance delay classes */
+.animate-fade-up {
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s ease forwards;
+}

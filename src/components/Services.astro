@@ -1,0 +1,199 @@
+---
+const services = [
+  {
+    title: "Island Tours",
+    description: "Discover Mauritius with private guided tours, scenic routes, and hidden gems known only to locals.",
+    icon: `<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/>`
+  },
+  {
+    title: "Catamaran Cruises",
+    description: "Sail the turquoise lagoon on a luxury catamaran with snorkeling, BBQ lunch, and stunning coastal views.",
+    icon: `<circle cx="12" cy="5" r="3"/><path d="M12 22V8"/><path d="m5 12 7-2 7 2"/><path d="M19 12v4a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4v-4"/>`
+  },
+  {
+    title: "Big Game Fishing",
+    description: "Experience deep-sea fishing with professional crews — marlin, tuna, and more in the Indian Ocean.",
+    icon: `<path d="M6.5 12c.94-3.06 4.16-5.17 7.5-5.17 2.37 0 4.52.97 6.08 2.54L21 12l-1 1.5c-1.56 1.57-3.71 2.54-6.08 2.54-3.34 0-6.56-2.11-7.5-5.17z"/><path d="M2 14.5c.5 1 1.79 2 3 2s2-1 2-2-1-2-2-2-2.5 1-3 2z"/><path d="M18 8v4"/>`
+  },
+  {
+    title: "Photography Sessions",
+    description: "Capture your Mauritius moments with professional photographers at the island's most scenic locations.",
+    icon: `<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>`
+  },
+  {
+    title: "Airport Transfers",
+    description: "Private, comfortable transfers to and from the airport with trusted local chauffeurs.",
+    icon: `<path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>`
+  },
+  {
+    title: "Romantic Experiences",
+    description: "From sunset dinners on the beach to proposal setups and honeymoon arrangements — made unforgettable.",
+    icon: `<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>`
+  },
+  {
+    title: "Family Activities",
+    description: "Kid-friendly adventures, educational nature visits, and safe water activities for the whole family.",
+    icon: `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`
+  },
+  {
+    title: "Wellness & Culture",
+    description: "Spa treatments, yoga retreats, local food tours, and cultural immersion experiences.",
+    icon: `<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>`
+  }
+];
+---
+
+<section id="services" class="services">
+  <div class="services-inner">
+    <div class="services-header">
+      <span class="section-label reveal">What We Offer</span>
+      <h2 class="services-heading reveal">Experiences</h2>
+      <p class="services-desc reveal">From simple travel assistance to private and premium experiences.</p>
+    </div>
+    <div class="services-grid">
+      {services.map((service) => (
+        <div class="service-card glass-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={service.icon} />
+          </div>
+          <h3 class="service-title">{service.title}</h3>
+          <p class="service-desc">{service.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    position: relative;
+    padding: 120px 20px;
+    background: #002855;
+  }
+
+  .services-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .services-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .services-heading {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(26px, 3.5vw, 44px);
+    line-height: 1.15;
+    color: #E5D4B0;
+    margin: 12px 0 16px;
+  }
+
+  .services-desc {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(229, 212, 176, 0.55);
+    margin: 0;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    padding: 36px 28px;
+    text-align: center;
+  }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 20px;
+    color: #C8963F;
+  }
+
+  .service-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .service-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.3;
+    color: #E5D4B0;
+    margin: 0 0 10px;
+  }
+
+  .service-desc {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(229, 212, 176, 0.5);
+    margin: 0;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .services {
+      padding: 80px 16px;
+    }
+
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .service-card {
+      padding: 28px 20px;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    var items = document.querySelectorAll('.services .reveal');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    items.forEach(function(item) {
+      observer.observe(item);
+    });
+  })();
+</script>

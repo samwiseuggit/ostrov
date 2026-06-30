@@ -1,0 +1,265 @@
+---
+// CTA section with working email form
+---
+
+<section id="cta" class="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <span class="section-label reveal" style="display: block; margin-bottom: 20px;">Coming Soon</span>
+    <h2 class="cta-heading reveal">
+      <span class="cta-line">Experience</span>
+      <span class="cta-line">Mauritius</span>
+    </h2>
+    <p class="cta-subtitle reveal">
+      Be the first to discover authentic Mauritius. Get early access to curated local experiences and personalised concierge support.
+    </p>
+
+    <div class="form-success" id="cta-success">
+      Thank you! We'll be in touch soon with early access.
+    </div>
+    <div class="form-error" id="cta-error">
+      Something went wrong. Please try again or email us directly.
+    </div>
+
+    <form class="cta-form reveal" id="cta-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+      <input type="hidden" name="subject" value="New Early Access Signup - ostrov.mu" />
+      <input type="hidden" name="from_name" value="ostrov.mu Website" />
+      <input type="checkbox" name="botcheck" style="display: none;" />
+      <input type="email" name="email" placeholder="Enter your email" class="cta-input" required />
+      <button type="submit" class="btn-primary" id="cta-submit">Get Early Access</button>
+    </form>
+
+    <p class="cta-note reveal">
+      Or email us directly at <a href="mailto:info@ostrov.mu">info@ostrov.mu</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    padding: 140px 20px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    background: #001f3f;
+  }
+
+  .cta-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(200, 150, 63, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    text-align: center;
+  }
+
+  .cta-heading {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.1;
+    color: #E5D4B0;
+    margin: 0 0 20px;
+  }
+
+  .cta-line {
+    display: block;
+  }
+
+  .cta-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(229, 212, 176, 0.55);
+    margin: 0 0 40px;
+  }
+
+  .cta-form {
+    display: flex;
+    gap: 12px;
+    max-width: 480px;
+    margin: 0 auto 20px;
+  }
+
+  .cta-input {
+    flex: 1;
+    padding: 14px 24px;
+    background: rgba(0, 40, 85, 0.6);
+    border: 1px solid rgba(229, 212, 176, 0.2);
+    border-radius: 100px;
+    color: #E5D4B0;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .cta-input::placeholder {
+    color: rgba(229, 212, 176, 0.35);
+  }
+
+  .cta-input:focus {
+    border-color: #C8963F;
+    box-shadow: 0 0 0 3px rgba(200, 150, 63, 0.15);
+  }
+
+  .cta-note {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(229, 212, 176, 0.4);
+    margin: 0;
+  }
+
+  .cta-note a {
+    color: #C8963F;
+    text-decoration: none;
+    transition: color 200ms ease;
+  }
+
+  .cta-note a:hover {
+    color: #d4a84f;
+    text-decoration: underline;
+  }
+
+  .form-success {
+    display: none;
+    padding: 16px 24px;
+    background: rgba(200, 150, 63, 0.15);
+    border: 1px solid rgba(200, 150, 63, 0.3);
+    border-radius: 12px;
+    color: #E5D4B0;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+
+  .form-success.show {
+    display: block;
+  }
+
+  .form-error {
+    display: none;
+    padding: 12px 20px;
+    background: rgba(220, 53, 69, 0.15);
+    border: 1px solid rgba(220, 53, 69, 0.3);
+    border-radius: 8px;
+    color: #ff8a8a;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .form-error.show {
+    display: block;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .cta {
+      padding: 100px 16px;
+    }
+
+    .cta-form {
+      flex-direction: column;
+    }
+
+    .cta-input {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .cta-glow {
+      width: 300px;
+      height: 300px;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    var items = document.querySelectorAll('.cta .reveal');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    items.forEach(function(item) {
+      observer.observe(item);
+    });
+
+    var form = document.getElementById('cta-form');
+    var submitBtn = document.getElementById('cta-submit');
+    var successMsg = document.getElementById('cta-success');
+    var errorMsg = document.getElementById('cta-error');
+
+    form.addEventListener('submit', function(e) {
+      var accessKey = form.querySelector('input[name="access_key"]').value;
+      if (accessKey === 'YOUR_ACCESS_KEY_HERE') {
+        e.preventDefault();
+        var email = form.querySelector('input[name="email"]').value;
+        window.location.href = 'mailto:info@ostrov.mu?subject=Early Access Request&body=Please add me to the early access list for ostrov.mu. Email: ' + encodeURIComponent(email);
+        return;
+      }
+
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      errorMsg.classList.remove('show');
+
+      var formData = new FormData(form);
+      fetch(form.action, {
+        method: 'POST',
+        body: formData
+      })
+      .then(function(response) {
+        if (response.ok) {
+          form.style.display = 'none';
+          successMsg.classList.add('show');
+        } else {
+          throw new Error('Form submission failed');
+        }
+      })
+      .catch(function() {
+        errorMsg.classList.add('show');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Get Early Access';
+      });
+    });
+  })();
+</script>
