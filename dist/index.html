@@ -368,7 +368,7 @@
       height: 300px;
       border-radius: 50%;
       pointer-events: none;
-      z-index: 9999;
+      z-index: 50;
       background: radial-gradient(circle, rgba(200, 150, 63, 0.08) 0%, transparent 70%);
       transform: translate(-50%, -50%);
       transition: opacity 0.3s ease;
@@ -388,6 +388,11 @@
     .form-input:focus,
     .form-textarea:focus {
       animation: formGlow 2s ease-in-out infinite;
+    }
+
+    /* ── Hide cursor glow on touch devices ── */
+    @media (pointer: coarse) {
+      .cursor-glow { display: none !important; }
     }
 
     /* ── Reduce motion ── */
@@ -485,6 +490,7 @@
       background: none;
       border: none;
       cursor: pointer;
+      position: relative;
       z-index: 102;
     }
 
@@ -504,16 +510,24 @@
     .nav-mobile-overlay {
       display: none;
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
       z-index: 99;
-      background: rgba(0, 40, 85, 0.95);
-      backdrop-filter: blur(20px);
+      background-color: #002855;
       opacity: 0;
-      visibility: hidden;
-      transition: opacity 300ms ease, visibility 300ms ease;
+      pointer-events: none;
+      transition: opacity 300ms ease;
     }
 
-    .nav-mobile-overlay.active { opacity: 1; visibility: visible; }
+    .nav-mobile-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
 
     .nav-mobile-menu {
       display: flex;
@@ -521,15 +535,26 @@
       align-items: center;
       justify-content: center;
       height: 100%;
-      gap: 40px;
+      gap: 32px;
+      padding: 80px 40px 40px;
     }
 
     .nav-mobile-link {
       font-family: 'Playfair Display', serif;
       font-weight: 500;
-      font-size: 32px;
+      font-size: 36px;
       color: #E5D4B0;
-      transition: color 200ms ease;
+      text-decoration: none;
+      transition: color 200ms ease, transform 200ms ease;
+      text-align: center;
+      width: 100%;
+      padding: 8px 0;
+    }
+
+    .nav-mobile-link:hover,
+    .nav-mobile-link:active {
+      color: #C8963F;
+      transform: scale(1.03);
     }
 
     .nav-mobile-link:hover { color: #C8963F; }
@@ -1634,7 +1659,15 @@
         overlay.classList.toggle('active');
         hamburger.setAttribute('aria-expanded', isActive ? 'true' : 'false');
         document.body.style.overflow = isActive ? 'hidden' : '';
+        // Prevent scroll on iOS
+        if (isActive) {
+          document.addEventListener('touchmove', preventScroll, { passive: false });
+        } else {
+          document.removeEventListener('touchmove', preventScroll);
+        }
       });
+
+      function preventScroll(e) { e.preventDefault(); }
 
       mobileLinks.forEach(function(link) {
         link.addEventListener('click', function() {
@@ -1642,6 +1675,7 @@
           overlay.classList.remove('active');
           hamburger.setAttribute('aria-expanded', 'false');
           document.body.style.overflow = '';
+          document.removeEventListener('touchmove', preventScroll);
         });
       });
     })();
